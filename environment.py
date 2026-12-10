@@ -12,16 +12,35 @@ Coord = Tuple[int, int]  # Kiểu dữ liệu tọa độ (row, col) hoặc (y, 
 
 class GridMap:
     def __init__(self, rows: int = 30, cols: int = 30):
-        """
-        Khởi tạo bản đồ lưới kích thước rows x cols.
-        """
+        """Khởi tạo bản đồ lưới kích thước rows x cols."""
+        #Khởi tạo cột và hàng
+        self.rows = rows;
+        self.cols = cols;
+        #Khởi tạo lưới ma trận
+        self.grid = [[EMPTY for _ in range(cols)] for _ in range(rows)]
+        #khởi tạo các giá trị toạ độ
+        self.depot = None
+        self.waypoints = []
         pass
     def is_within_bounds(self, pos: Coord) -> bool:
         """Kiểm tra tọa độ (r, c) có nằm trong phạm vi bản đồ không."""
+        r, c = pos;
+        self.rows = len(self.grid)
+        self.cols = len(self.grid[0]) if self.rows > 0 else 0
+        if 0 <= r < self.rows and 0 <= c < self.cols:
+            return True;
+        else:
+            return False;
         pass
     def is_walkable(self, pos: Coord) -> bool:
         """Kiểm tra ô (r, c) có hợp lệ và không phải chướng ngại vật không."""
         # TODO (TV1): Kiểm tra is_within_bounds(pos) và self.grid[r][c] != OBSTACLE
+        r, c = pos;
+        if not self.is_within_bounds((r, c)):
+            return False;
+        if self.grid[r][c] == OBSTACLE:
+            return False;
+        return True;
         pass
 
     def toggle_obstacle(self, pos: Coord) -> None:
