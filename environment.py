@@ -34,7 +34,6 @@ class GridMap:
         pass
     def is_walkable(self, pos: Coord) -> bool:
         """Kiểm tra ô (r, c) có hợp lệ và không phải chướng ngại vật không."""
-        # TODO (TV1): Kiểm tra is_within_bounds(pos) và self.grid[r][c] != OBSTACLE
         r, c = pos;
         if not self.is_within_bounds((r, c)):
             return False;
@@ -45,17 +44,42 @@ class GridMap:
 
     def toggle_obstacle(self, pos: Coord) -> None:
         """Thêm hoặc xóa chướng ngại vật tại ô (r, c) khi người dùng click chuột."""
-        # TODO (TV1): Không cho phép đè lên depot hoặc waypoint
+        r, c = pos;
+        if not self.is_within_bounds((r, c)):
+            return;
+        if self.grid[r][c] == DEPOT or self.grid[r][c] == WAYPOINT:
+            return;
+        if self.grid[r][c] == OBSTACLE:
+            self.grid[r][c] = EMPTY;
+        else:
+            self.grid[r][c] = OBSTACLE; 
         pass
 
     def set_depot(self, pos: Coord) -> None:
         """Đặt vị trí trạm xuất phát (Depot) của UAV."""
-        # TODO (TV1): Cập nhật self.depot và đánh dấu trên self.grid
+        r, c = pos;
+        if not self.is_within_bounds((r, c)):
+            return;
+        if self.grid[r][c] == OBSTACLE:
+            return;
+        # Xóa depot cũ nếu có
+        if self.depot is not None:
+            old_r, old_c = self.depot;
+            self.grid[old_r][old_c] = EMPTY;
+        self.depot = pos;
+        self.grid[r][c] = DEPOT;
         pass
 
     def add_waypoint(self, pos: Coord) -> None:
         """Thêm một điểm nhiệm vụ mới cho UAV bay qua."""
-        # TODO (TV1): Thêm vào self.waypoints và đánh dấu trên self.grid
+        r, c = pos;
+        if not self.is_within_bounds((r, c)):
+            return;
+        if self.grid[r][c] == OBSTACLE or self.grid[r][c] == DEPOT:
+            return;
+        if pos not in self.waypoints:
+            self.waypoints.append(pos);
+            self.grid[r][c] = WAYPOINT;
         pass
 
     def get_all_nodes(self) -> List[Coord]:
