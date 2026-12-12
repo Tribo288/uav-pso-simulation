@@ -175,18 +175,10 @@ class UAVSimulationApp:
             self._invalidate_solution()
 
     def _toggle_waypoint(self, cell: Coord) -> None:
-        if not self.grid_map.is_within_bounds(cell):
-            return
-        if cell == self.grid_map.depot:
-            return
         self.grid_map.add_waypoint(cell)
         self._invalidate_solution("Da cap nhat waypoint. Nhan SPACE de toi uu lai.")
 
     def _set_depot(self, cell: Coord) -> None:
-        if not self.grid_map.is_within_bounds(cell):
-            return
-        if self.grid_map.grid[cell[0]][cell[1]] == OBSTACLE:
-            self.grid_map.grid[cell[0]][cell[1]] = EMPTY
         self.grid_map.set_depot(cell)
         self._invalidate_solution("Da dat lai Depot. Nhan SPACE de toi uu lai.")
 
