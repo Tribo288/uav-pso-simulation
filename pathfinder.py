@@ -205,7 +205,6 @@ class AStarPathfinder:
 
         smoothed = [path[0]]
         current_index = 0
-
         while current_index < len(path) - 1:
             # Start from the farthest remaining cell and move backward until
             # a collision-free direct segment is found.
