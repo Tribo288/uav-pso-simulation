@@ -191,7 +191,6 @@ class AStarPathfinder:
 
     def smooth_path(self, path: List[Coord]) -> List[Coord]:
         """Remove unnecessary turning cells without crossing obstacles.
-
         For a walkable input path, the first and last cells are preserved.
         This method is available to callers that want a simplified polyline.
         The distance matrix/cache deliberately retain the original A* cell-by-cell path,
