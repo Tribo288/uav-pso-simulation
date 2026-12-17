@@ -1,5 +1,5 @@
 import random
-from typing import List, Tuple, Dict
+from typing import List, Sequence, Tuple
 
 Swap = Tuple[int, int]
 SwapSequence = List[Swap]
@@ -9,7 +9,7 @@ Tour = List[int]  # Ví dụ: [0, 3, 1, 2, 4] (0 là Depot xuất phát)
 class DiscretePSOUAV:
     def __init__(
         self,
-        dist_matrix: List[List[float]],
+        dist_matrix: Sequence[Sequence[float]],
         num_particles: int = 30,
         max_iter: int = 100,
         w: float = 0.7,
